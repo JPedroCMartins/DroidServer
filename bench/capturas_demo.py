@@ -13,6 +13,7 @@ Salva em desktop/app/static/apresentacao/:
   painel_dashboard.png   Dashboard com o Node e o gráfico de CPU/RAM aberto
   painel_node.png        Página do Node (criação de Worker e cartões)
   painel_terminal.png    Terminal de um Worker no navegador
+  painel_servico.png     Aba Serviço de um Worker (endereço, run.sh e logs)
 
 Uso:
   uv run bench/capturas_demo.py            # tira os prints e encerra
@@ -47,13 +48,19 @@ WORKERS = ["demo_api", "banco_dados", "site_pessoal"]
 PROMPT = "\x1b[1;32mroot@demo_api\x1b[0m:\x1b[1;34m~\x1b[0m# "
 RESPOSTAS = {
     "cat /etc/os-release": (
-        'NAME="Alpine Linux"\r\nID=alpine\r\nVERSION_ID=3.20.3\r\n'
-        'PRETTY_NAME="Alpine Linux v3.20"\r\nHOME_URL="https://alpinelinux.org/"\r\n'),
+        'NAME="Alpine Linux"\r\nID=alpine\r\nVERSION_ID=3.24.0\r\n'
+        'PRETTY_NAME="Alpine Linux v3.24"\r\nHOME_URL="https://alpinelinux.org/"\r\n'),
     "uname -m": "aarch64\r\n",
     "free -m": ("              total        used        free      shared  buff/cache   available\r\n"
                 "Mem:           3427        2311         402          21         713         998\r\n"),
     "curl -s localhost:8080/saude": '{"status": "ok", "servico": "demo_api"}\r\n',
 }
+
+# Aba Serviço: o run.sh e os logs que o Node de demonstração devolve
+RUN_SH = ("#!/bin/sh\n# droidserver: porta=8080\n# API de demonstração (Flask)\ncd /app\n"
+          "exec python3 /app/app.py\n")
+LOGS = [f'192.168.1.10 - - [17/Nov/2026 14:{m:02d}:{s:02d}] "GET /saude HTTP/1.1" 200 -'
+        for m, s in ((21, 4), (21, 14), (21, 24), (21, 34), (21, 44), (21, 54), (22, 4), (22, 14))]
 
 
 def servicos():
@@ -85,6 +92,19 @@ class NodeDemo:
             # O navegador manda o tamanho ao abrir o terminal: como no agente, a sessão "abre" aí
             self.sio.on(f"resize_to_{IP}_{alias}",
                         lambda _d, a=alias: self._enviar(a, "\r\n" + PROMPT.replace("demo_api", a)))
+        self.sio.on(f"servico_to_{IP}", self._servico)
+        self.sio.on(f"logs_to_{IP}", self._logs)
+
+    def _servico(self, d):
+        d = d or {}
+        extra = {"conteudo": RUN_SH, "existe": True, "avisos": []} if d.get("acao") == "ler_script" else {}
+        self.sio.emit("servico_resposta", {"ip": IP, "alias": d.get("alias"), "acao": d.get("acao"),
+                                           "sid": d.get("sid"), "req": d.get("req"), "ok": True, "msg": "",
+                                           "dados": extra, "servico": servicos().get(d.get("alias"))})
+
+    def _logs(self, d):
+        if (d or {}).get("acao") == "assinar":
+            self.sio.emit("logs_saida", {"ip": IP, "alias": d.get("alias"), "linhas": LOGS, "inicial": True})
 
     def _entrada(self, alias):
         def tratar(data):
@@ -199,6 +219,9 @@ def capturar():
 
         abrir(pagina, f"/node/{IP}", 3)
         salvar(pagina, "painel_node.png")
+
+        abrir(pagina, f"/node/{IP}/worker/demo_api", 3)
+        salvar(pagina, "painel_servico.png")
 
         abrir(pagina, f"/node/{IP}/worker/demo_api/terminal", 3)
         pagina.locator(".xterm").first.click()
