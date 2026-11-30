@@ -8,13 +8,16 @@ Para cada experimento usa o CSV mais recente (ou os indicados por padrão de
 nome). As figuras vão para bench/graficos/ em PNG (300 dpi, para o documento
 ABNT) e SVG.
 
-Com --apresentacao, gera versões em tema escuro (cores do painel/portfolio) e
-com títulos em linguagem simples, só em PNG, direto em
-desktop/app/static/apresentacao/ — as figuras claras do documento não mudam.
+Com --apresentacao, gera a figura usada nos slides (E7) em tema escuro (cores
+do painel/portfolio) e com títulos em linguagem simples, só em PNG, direto em
+desktop/app/static/apresentacao/ — as figuras do documento não mudam. Com
+--apresentacao --claro, gera a mesma figura para o tema claro dos slides
+(arquivo com sufixo _claro), usado quando o projetor não se dá bem com o escuro.
 
 Uso:
   uv run bench/graficos.py
   uv run bench/graficos.py --apresentacao
+  uv run bench/graficos.py --apresentacao --claro
 """
 
 import csv
@@ -50,6 +53,7 @@ plt.rcParams.update({
 })
 
 APRESENTACAO = "--apresentacao" in sys.argv
+CLARO = APRESENTACAO and "--claro" in sys.argv
 if APRESENTACAO:
     # Tema escuro no padrão do portfolio-page: card #16213e, destaque #e94560
     SAIDA = os.path.join(os.path.dirname(RAIZ), "desktop", "app", "static", "apresentacao")
@@ -59,6 +63,14 @@ if APRESENTACAO:
     GRADE = "#2a3a5e"
     SERIE = ["#e94560", "#4ea8de", "#34d399"]
     CRITICO = "#fbbf24"
+    if CLARO:
+        # Tema claro dos slides (mesmas variáveis do :root[data-tema="claro"])
+        SUPERFICIE = "#ffffff"
+        TEXTO = "#1a1a2e"
+        TEXTO_2 = "#4a4d63"
+        GRADE = "#e3e7f0"
+        SERIE = ["#d63a55", "#2a78d6", "#0f9d6b"]
+        CRITICO = "#b7791f"
     plt.rcParams.update({
         "figure.facecolor": SUPERFICIE, "axes.facecolor": SUPERFICIE, "savefig.facecolor": SUPERFICIE,
         "axes.edgecolor": GRADE, "axes.labelcolor": TEXTO_2, "xtick.color": TEXTO_2, "ytick.color": TEXTO_2,
@@ -82,9 +94,9 @@ def ler(padrao):
 def salvar(fig, nome):
     os.makedirs(SAIDA, exist_ok=True)
     for ext in (("png",) if APRESENTACAO else ("png", "svg")):
-        fig.savefig(os.path.join(SAIDA, f"{nome}.{ext}"), dpi=200 if APRESENTACAO else 300, bbox_inches="tight")
+        fig.savefig(os.path.join(SAIDA, f"{nome}{'_claro' if CLARO else ''}.{ext}"), dpi=200 if APRESENTACAO else 300, bbox_inches="tight")
     plt.close(fig)
-    print(f"  {nome}.png" if APRESENTACAO else f"  {nome}.png/.svg")
+    print(f"  {nome}{'_claro' if CLARO else ''}.png" if APRESENTACAO else f"  {nome}.png/.svg")
 
 
 def num(x):
@@ -249,6 +261,7 @@ def fig_e7():
 
 if __name__ == "__main__":
     print(f"Figuras em {SAIDA}:")
-    figuras = (fig_e4, fig_e1, fig_e3, fig_e8, fig_e7)
+    # os slides só usam a E7; o documento usa todas
+    figuras = (fig_e7,) if APRESENTACAO else (fig_e4, fig_e1, fig_e3, fig_e8, fig_e7)
     for f in figuras:
         f()

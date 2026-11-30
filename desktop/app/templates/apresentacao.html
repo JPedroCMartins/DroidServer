@@ -8,6 +8,14 @@
     <title>DroidServer — Apresentação do TCC</title>
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/droidserver-favicon.svg') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/poppins.css') }}">
+    <script>
+        // Tema salvo (ou ?tema=claro|escuro) aplicado antes de desenhar, para não piscar.
+        (function () {
+            let tema = new URLSearchParams(location.search).get('tema');
+            try { tema = tema || localStorage.getItem('apresentacao-tema'); } catch (e) { /* modo privado */ }
+            if (tema === 'claro') document.documentElement.dataset.tema = 'claro';
+        })();
+    </script>
     <style>
         /* Padrão visual do portfolio-page (github.com/JPedroCMartins/portfolio-page). */
         :root {
@@ -20,7 +28,39 @@
             --text-secondary: #a7a9be;
             --ok: #34d399;
             --warn: #fbbf24;
+            --ok-soft: rgba(52, 211, 153, .12);
+            --warn-soft: rgba(251, 191, 36, .12);
+            --fundo-pagina: #0d0d1a;
+            --slide-meio: #16213e;
+            --sombra: rgba(0, 0, 0, .3);
+            --linha: rgba(167, 169, 190, .15);
+            --rodape-texto: rgba(167, 169, 190, .65);
+            --brilho: rgba(233, 69, 96, .10);
+            --logo-texto: #f0f0f0;
         }
+
+        /* Tema claro: para projetores que lavam o fundo escuro (botão ◐ ou tecla T) */
+        :root[data-tema="claro"] {
+            --dark-bg: #f4f6fb;
+            --dark-card: #ffffff;
+            --dark-primary: #e3e7f0;
+            --highlight: #d63a55;
+            --highlight-soft: rgba(214, 58, 85, .10);
+            --text-light: #1a1a2e;
+            --text-secondary: #4a4d63;
+            --ok: #0f9d6b;
+            --warn: #b7791f;
+            --ok-soft: rgba(15, 157, 107, .12);
+            --warn-soft: rgba(183, 121, 31, .14);
+            --fundo-pagina: #dfe3ec;
+            --slide-meio: #eef1f7;
+            --sombra: rgba(26, 26, 46, .10);
+            --linha: rgba(26, 26, 46, .12);
+            --rodape-texto: rgba(74, 77, 99, .8);
+            --brilho: rgba(214, 58, 85, .06);
+            --logo-texto: #1a1a2e;
+        }
+        :root[data-tema="claro"] .card { border-color: var(--linha); }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -29,7 +69,7 @@
         body {
             font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             color: var(--text-light);
-            background: #0d0d1a;
+            background: var(--fundo-pagina);
             overflow: hidden;
             -webkit-font-smoothing: antialiased;
             -webkit-tap-highlight-color: transparent;
@@ -51,7 +91,7 @@
             padding: 56px 80px 64px;
             display: flex;
             flex-direction: column;
-            background: linear-gradient(135deg, var(--dark-bg) 0%, #16213e 60%, var(--dark-primary) 130%);
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--slide-meio) 60%, var(--dark-primary) 130%);
             overflow: hidden;
             opacity: 0;
             visibility: hidden;
@@ -63,7 +103,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle 600px at var(--mouse-x, 85%) var(--mouse-y, 10%), rgba(233, 69, 96, .10), transparent 45%);
+            background: radial-gradient(circle 600px at var(--mouse-x, 85%) var(--mouse-y, 10%), var(--brilho), transparent 45%);
             pointer-events: none;
         }
 
@@ -136,7 +176,7 @@
             border: 1px solid transparent;
             border-radius: 12px;
             padding: 26px 28px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, .3);
+            box-shadow: 0 5px 20px var(--sombra);
             transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
         }
         .card:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(233, 69, 96, .2); border-color: rgba(233, 69, 96, .4); }
@@ -156,8 +196,8 @@
             background: var(--highlight-soft);
             margin-bottom: 12px;
         }
-        .pilula.ok { color: var(--ok); background: rgba(52, 211, 153, .12); }
-        .pilula.alerta { color: var(--warn); background: rgba(251, 191, 36, .12); }
+        .pilula.ok { color: var(--ok); background: var(--ok-soft); }
+        .pilula.alerta { color: var(--warn); background: var(--warn-soft); }
 
         .badge {
             display: inline-block;
@@ -185,7 +225,7 @@
             object-fit: contain;
             display: block;
             border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, .35);
+            box-shadow: 0 5px 20px var(--sombra);
         }
         .figura.tela img { border: 1px solid rgba(233, 69, 96, .25); }
         .figcap { font-size: 15px; color: var(--text-secondary); text-align: center; margin-top: 8px; }
@@ -236,70 +276,17 @@
         .glossario { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 30px; justify-content: center; }
         .glossario span { font-size: 16px; color: var(--text-secondary); }
 
-        /* ---------- Timeline (etapas) ---------- */
-        .timeline { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1fr; align-items: stretch; }
-        .timeline .seta { align-items: center; }
-
         /* ---------- Tabela simples ---------- */
         table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid rgba(167, 169, 190, .15); }
+        th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--linha); }
         th { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--highlight); font-weight: 600; }
         td { font-size: 18px; }
-
-        /* ---------- Comparação de custo (barras em HTML) ---------- */
-        .custos { display: grid; gap: 14px; }
-        .custo { display: grid; grid-template-columns: 300px 1fr 110px; align-items: center; gap: 16px;
-                 background: var(--dark-card); border-radius: 12px; padding: 14px 18px; box-shadow: 0 5px 20px rgba(0, 0, 0, .3); }
-        .custo.destaque-linha { border: 1px solid rgba(52, 211, 153, .45); }
-        .custo-nome { display: flex; gap: 12px; align-items: center; }
-        .custo-nome .ico { font-size: 26px; color: var(--highlight); }
-        .custo-nome b { display: block; font-size: 18px; }
-        .custo-nome small { display: block; font-size: 14px; color: var(--text-secondary); line-height: 1.35; }
-        .custo-barra { height: 12px; border-radius: 6px; background: var(--dark-primary); overflow: hidden; }
-        .custo-barra span { display: block; height: 100%; min-width: 6px; border-radius: 6px; background: var(--highlight); }
-        .destaque-linha .custo-barra span { background: var(--ok); }
-        .custo-valor { font-size: 20px; font-weight: 600; text-align: right; color: var(--text-light); white-space: nowrap; }
-        .destaque-linha .custo-valor { color: var(--ok); }
-
 
         /* ---------- Logo ---------- */
         .logo-capa { display: block; height: 68px; width: auto; filter: drop-shadow(0 0 14px rgba(233, 69, 96, .25)); }
         .logo-fim { display: block; height: 76px; width: auto; margin: 0 auto 18px; filter: drop-shadow(0 0 14px rgba(233, 69, 96, .25)); }
         .rodape .marca { display: inline-flex; align-items: center; gap: 8px; }
         .rodape .marca img { width: 18px; height: 18px; }
-
-        /* ---------- Tabelas compactas (quadros do artigo) ---------- */
-        table.compacta th { font-size: 12px; padding: 8px 12px; }
-        table.compacta td { font-size: 16px; padding: 8px 12px; line-height: 1.35; }
-        table.compacta td:first-child { color: var(--text-light); font-weight: 500; }
-        td.sim { color: var(--ok); font-weight: 600; }
-        td.nao { color: rgba(167, 169, 190, .6); }
-        tr.nosso td { color: var(--text-light); font-weight: 600; background: var(--highlight-soft); }
-        tr.nosso td:first-child { color: var(--highlight); }
-
-        /* ---------- Etapas (5 colunas) ---------- */
-        .etapas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-        .etapas .card { padding: 20px 18px; }
-        .etapas .card p { font-size: 16px; line-height: 1.45; }
-        .etapas .pilula { padding: 3px 12px; }
-
-
-        /* ---------- Apêndice (slides depois de "Perguntas") ---------- */
-        .slide[data-apendice]::after {
-            content: 'Apêndice';
-            position: absolute;
-            top: 22px;
-            right: 80px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: .14em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            border: 1px solid rgba(167, 169, 190, .3);
-            border-radius: 20px;
-            padding: 3px 12px;
-        }
-        body.fluido .slide[data-apendice]::after { top: 8px; right: 20px; }
 
         /* ---------- Encerramento ---------- */
         .contato { text-align: center; }
@@ -316,7 +303,7 @@
             display: flex;
             justify-content: space-between;
             font-size: 13px;
-            color: rgba(167, 169, 190, .65);
+            color: var(--rodape-texto);
             border-top: 1px solid var(--dark-primary);
             padding-top: 10px;
         }
@@ -393,7 +380,6 @@
         body.fluido .pergunta { font-size: clamp(21px, 5.6vw, 30px); padding: 0 6px; }
         body.fluido .pergunta::before { left: -4px; top: -64px; font-size: 80px; }
         body.fluido .fluxo,
-        body.fluido .timeline { grid-template-columns: 1fr; gap: 6px; }
         body.fluido .seta { transform: rotate(90deg); font-size: 28px; padding: 2px 0; }
         body.fluido .figura, body.fluido .quadro { height: auto; }
         body.fluido .figura img { max-height: none; }
@@ -401,28 +387,17 @@
         body.fluido .contato .grande { font-size: clamp(52px, 15vw, 80px); }
         body.fluido table, body.fluido tbody, body.fluido tr, body.fluido td { display: block; width: 100%; }
         body.fluido thead { display: none; }
-        body.fluido tr { padding: 10px 0; border-bottom: 1px solid rgba(167, 169, 190, .15); }
+        body.fluido tr { padding: 10px 0; border-bottom: 1px solid var(--linha); }
         body.fluido td { border: 0; padding: 2px 0; }
         body.fluido td:first-child { color: var(--text-light); font-weight: 600; }
         body.fluido .rodape { position: static; margin-top: 32px; }
-        body.fluido .custo { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 12px 14px; }
-        body.fluido .custo-barra { grid-column: 1 / -1; grid-row: 2; }
-        body.fluido .custo-nome b { font-size: 16px; }
         body.fluido .capa .figura { order: 2; }
-        body.fluido .etapas { grid-template-columns: 1fr; }
         body.fluido .logo-capa { height: 52px; }
         body.fluido .logo-fim { height: 56px; }
-        /* quadros comparativos: continuam tabela (com cabeçalho), rolando para o lado */
-        body.fluido table.compacta { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        body.fluido table.compacta thead { display: table-header-group; }
-        body.fluido table.compacta tbody { display: table-row-group; width: auto; }
-        body.fluido table.compacta tr { display: table-row; padding: 0; }
-        body.fluido table.compacta th, body.fluido table.compacta td { display: table-cell; width: auto; padding: 6px 10px;
-            font-size: 14px; border-bottom: 1px solid rgba(167, 169, 190, .15); min-width: 96px; }
         body.fluido .so-palco { display: none; }
 
         @media (hover: none) {
-            .card:hover { transform: none; box-shadow: 0 5px 20px rgba(0, 0, 0, .3); border-color: transparent; }
+            .card:hover { transform: none; box-shadow: 0 5px 20px var(--sombra); border-color: transparent; }
             #controles { opacity: .75; }
         }
 
@@ -476,7 +451,7 @@
                 <rect x="58" y="90.5" width="22" height="3" rx="1.5" fill="#a7a9be" opacity=".7"/>
                 </g>
                 <rect x="56" y="109" width="16" height="3" rx="1.5" fill="#a7a9be" opacity=".6"/>
-                <text x="122" y="84" font-family="Poppins, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="700" letter-spacing="-1"><tspan fill="#f0f0f0">Droid</tspan><tspan fill="#e94560">Server</tspan></text>
+                <text x="122" y="84" font-family="Poppins, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="700" letter-spacing="-1"><tspan style="fill: var(--logo-texto)">Droid</tspan><tspan fill="#e94560">Server</tspan></text>
             </symbol>
         </defs>
     </svg>
@@ -713,7 +688,7 @@
                     <div class="legenda">no cálculo, e igual para arquivos grandes. Com <b>muitos arquivos pequenos</b>, até 13× mais lento; um site atende cerca de 40% dos acessos.</div>
                 </div>
             </div>
-            <p class="pequeno" style="margin-top:14px">Serve bem para serviços leves: sites, APIs, bots e automações. Os gráficos estão no apêndice.</p>
+            <p class="pequeno" style="margin-top:14px">Serve bem para serviços leves: sites, APIs, bots e automações.</p>
         </section>
 
         <!-- 11. Resultado: 24 h (E7, 16/11 23:21 → 17/11 23:21, moto e40) -->
@@ -732,7 +707,7 @@
                     </div>
                     <div><span class="pilula ok"><svg class="ico"><use href="#i-check"/></svg>Meta: 99% ou mais</span></div>
                 </div>
-                <div class="figura"><img src="{{ url_for('static', filename='apresentacao/e7_disponibilidade.png') }}" alt="Gráfico do tempo de resposta do site ao longo de 24 horas, com 5 testes sem registro"></div>
+                <div class="figura"><img src="{{ url_for('static', filename='apresentacao/e7_disponibilidade.png') }}" data-claro="{{ url_for('static', filename='apresentacao/e7_disponibilidade_claro.png') }}" alt="Gráfico do tempo de resposta do site ao longo de 24 horas, com 5 testes sem registro"></div>
             </div>
             <p class="pequeno" style="margin-top:10px">O próprio celular fez os testes, então o PC pôde ficar desligado por cerca de 5 h sem afetar nada. O DroidServer usou só 20 MB de memória.</p>
         </section>
@@ -774,280 +749,6 @@
             </div>
         </section>
 
-        <!-- ===== Apêndice técnico: só se a banca perguntar (depois de "Perguntas") ===== -->
-
-
-        <!-- A1. Critérios e resultados (Tabela 1) -->
-        <section class="slide" data-apendice data-titulo="Critérios">
-            <div class="sobre">Visão geral</div>
-            <h2 class="titulo">Critérios de aceitação e resultados</h2>
-            <div class="meio">
-                <table>
-                    <thead><tr><th>Critério</th><th>Limite</th><th>Resultado</th><th>Situação</th></tr></thead>
-                    <tbody>
-                        <tr><td><b>Disponibilidade em 24 h</b></td><td>≥ 99%</td><td>99,94%, sem reinícios</td><td><span class="pilula ok" style="margin:0">Atendido</span></td></tr>
-                        <tr><td><b>Terminal, p95</b></td><td>≤ 200 ms</td><td>58 ms em 5 GHz · 360 ms em 2,4 GHz</td><td><span class="pilula alerta" style="margin:0">Só em 5 GHz</span></td></tr>
-                        <tr><td><b>Criar Worker Alpine</b></td><td>≤ 2 min</td><td>1,9 s no celular · 16 s no painel</td><td><span class="pilula ok" style="margin:0">Atendido</span></td></tr>
-                        <tr><td><b>Detectar Node offline</b></td><td>≤ 35 s</td><td>25 s sem sync + até 10 s do painel</td><td><span class="pilula" style="margin:0">Por projeto</span></td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- A2. Resultado: criar -->
-        <section class="slide" data-apendice data-titulo="Criar">
-            <div class="sobre">Provisionamento</div>
-            <h2 class="titulo">Criar um ambiente Linux leva segundos</h2>
-            <div class="grade2 meio" style="grid-template-columns: 340px 1fr; align-items:center">
-                <div style="display:grid;gap:16px" class="compacto">
-                    <div class="card"><div class="numero">1,9 s</div><div class="legenda">para instalar um Alpine (9 MB); Debian em 4,2 s (153 MB), com o pacote em cache</div></div>
-                    <div class="card"><div class="numero">16 s</div><div class="legenda">até aparecer no painel (mediana, de 12 a 19 s): dominado pelo ciclo de 10 s</div></div>
-                    <div><span class="pilula ok"><svg class="ico"><use href="#i-check"/></svg>20 de 20 criações · meta: até 2 min</span></div>
-                </div>
-                <div class="figura"><img src="{{ url_for('static', filename='apresentacao/e1_provisionamento.png') }}" alt="Gráfico do tempo para criar um ambiente Linux, por sistema"></div>
-            </div>
-            <p class="pequeno" style="margin-top:10px">A tarefa leva em média 4,5 s para chegar ao celular (IC 95%: 3,0 a 6,0 s). Pior caso, Debian sem cache: 39 s.</p>
-        </section>
-
-        <!-- A3. Resultado: terminal -->
-        <section class="slide" data-apendice data-titulo="Latência">
-            <div class="sobre">Latência do terminal</div>
-            <h2 class="titulo">O terminal responde rápido, se o Wi-Fi ajudar</h2>
-            <div class="grade2 meio" style="grid-template-columns: 340px 1fr; align-items:center">
-                <div style="display:grid;gap:18px">
-                    <div class="card">
-                        <span class="pilula ok"><svg class="ico"><use href="#i-wifi"/></svg>Wi-Fi 5 GHz</span>
-                        <div class="numero ok">58 ms</div>
-                        <div class="legenda">p95 (mediana 17 ms). Meta: até 200 ms</div>
-                    </div>
-                    <div class="card">
-                        <span class="pilula alerta"><svg class="ico"><use href="#i-wifi"/></svg>Wi-Fi 2,4 GHz</span>
-                        <div class="numero alerta">360 ms</div>
-                        <div class="legenda">p95 (mediana 45 ms): o ping nessa rede já era de 43 ms, com pacotes duplicados</div>
-                    </div>
-                </div>
-                <div class="figura"><img src="{{ url_for('static', filename='apresentacao/e4_latencia_terminal_cdf.png') }}" alt="Gráfico do tempo de resposta do terminal em cada rede Wi-Fi"></div>
-            </div>
-            <p class="pequeno" style="margin-top:10px">A medição revelou um defeito (long-polling em vez de WebSocket, p95 de 321 ms), corrigido antes da rodada final.</p>
-        </section>
-
-        <!-- A4. Resultado: custo do PRoot (E3 e E8) -->
-        <section class="slide" data-apendice data-titulo="Custo do PRoot">
-            <div class="sobre">Sobrecarga e vazão</div>
-            <h2 class="titulo">O custo do PRoot depende da carga</h2>
-            <div class="grade2 meio" style="grid-template-columns: 1.25fr 1fr; align-items:center;gap:28px">
-                <div class="quadro">
-                    <div class="figura"><img src="{{ url_for('static', filename='apresentacao/e3_sobrecarga_proot.png') }}" alt="Gráfico de barras do tempo a mais dentro do ambiente Linux, por tipo de carga"></div>
-                    <p class="figcap">Cálculo <b>+15%</b> · gravar arquivo grande <b>≈ igual</b> · muitos arquivos pequenos <b>13,4×</b></p>
-                </div>
-                <div class="quadro">
-                    <div class="figura"><img src="{{ url_for('static', filename='apresentacao/e8_vazao.png') }}" alt="Gráfico de acessos por segundo dentro do ambiente Linux e direto no celular"></div>
-                    <p class="figcap">API HTTP: <b>≈ 60 req/s</b> no Worker contra 137 a 148 nativo (<b>40 a 45%</b>)</p>
-                </div>
-            </div>
-            <p class="pequeno" style="margin-top:12px">Só as chamadas de sistema com caminhos de arquivo são traduzidas: serviços de rede e de CPU sofrem pouco; compilar e instalar pacotes, mais.</p>
-        </section>
-
-        <!-- A5. Como foi testado -->
-        <section class="slide" data-apendice data-titulo="Protocolo">
-            <h2 class="titulo">Como foi testado</h2>
-            <div class="grade2" style="gap:24px;margin-bottom:22px">
-                <div class="card" style="display:flex;gap:18px;align-items:center;padding:18px 24px">
-                    <svg class="ico" style="font-size:38px;color:var(--highlight)"><use href="#i-phone"/></svg>
-                    <div><h3 style="margin:0">Node 1 · POCO X6 Pro</h3><p class="pequeno">Android 16 · Dimensity 8300 · 7,3 GB</p></div>
-                </div>
-                <div class="card" style="display:flex;gap:18px;align-items:center;padding:18px 24px">
-                    <svg class="ico" style="font-size:38px;color:var(--highlight)"><use href="#i-phone"/></svg>
-                    <div><h3 style="margin:0">Node 2 · moto e40</h3><p class="pequeno">Android 11 · Unisoc T700 · 3,4 GB</p></div>
-                </div>
-            </div>
-            <table class="compacta">
-                <thead><tr><th>Exp.</th><th>O que foi medido</th><th>Onde</th><th>Repetições</th></tr></thead>
-                <tbody>
-                    <tr><td>E1, E2, E5</td><td>Tempo para criar um Worker, disco e atraso da tarefa</td><td>Node 1</td><td>20 criações</td></tr>
-                    <tr><td>E3</td><td>Sobrecarga do PRoot (mesmas cargas dentro e fora)</td><td>Node 1</td><td>10 por carga</td></tr>
-                    <tr><td>E4</td><td>Latência de eco do terminal, em 5 e 2,4 GHz</td><td>Node 1</td><td>1000 por rede</td></tr>
-                    <tr><td>E7, E10</td><td>Disponibilidade em 24 h e consumo do DroidServer</td><td>Node 2</td><td>a cada 10 s</td></tr>
-                    <tr><td>E8</td><td>Vazão de uma API HTTP (1, 10 e 50 conexões)</td><td>Node 1</td><td>5 × 20 s</td></tr>
-                </tbody>
-            </table>
-            <p class="pequeno" style="margin-top:12px">Wi-Fi doméstico de 2,4 GHz, celulares na tomada e otimização de bateria desativada · scripts e dados brutos no repositório (<b>bench/</b>)</p>
-        </section>
-
-        <!-- A6. Questões de pesquisa e hipótese -->
-        <section class="slide" data-apendice data-titulo="Questões e hipótese">
-            <h2 class="titulo">Questões de pesquisa e hipótese</h2>
-            <div class="grade2 meio" style="grid-template-columns: 1fr 1.05fr; align-items:center">
-                <ul class="lista">
-                    <li><span class="pilula" style="margin:0;flex-shrink:0">QP1</span><span><b>Isolamento:</b> como rodar Alpine e Debian sem root, e a que custo de desempenho?</span></li>
-                    <li><span class="pilula" style="margin:0;flex-shrink:0">QP2</span><span><b>Gerenciamento e redes:</b> polling HTTP e WebSocket mantêm Host e celulares conectados com latência aceitável?</span></li>
-                    <li><span class="pilula" style="margin:0;flex-shrink:0">QP3</span><span><b>Recursos e estabilidade:</b> como os aparelhos se comportam com cargas contínuas?</span></li>
-                </ul>
-                <div class="card borda">
-                    <div class="pilula"><svg class="ico"><use href="#i-target"/></svg>Hipótese H1</div>
-                    <p>É possível operar sem root uma frota que crie ambientes Linux sob demanda e os mantenha no ar, desde que:</p>
-                    <p style="margin-top:8px">(a) a comunicação parta do <b>celular</b> (modelo pull);<br>
-                       (b) os processos sejam <b>supervisionados</b>;<br>
-                       (c) a <b>otimização de bateria</b> esteja desativada para o Termux.</p>
-                    <p class="pequeno" style="margin-top:12px">Confirmada se: disponibilidade <b>≥ 99% em 24 h</b> e terminal com <b>p95 ≤ 200 ms</b> no Wi-Fi.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- A7. Trabalhos relacionados -->
-        <section class="slide" data-apendice data-titulo="Trabalhos relacionados">
-            <h2 class="titulo">Trabalhos relacionados e lacuna</h2>
-            <table class="compacta">
-                <thead><tr><th>Trabalho</th><th>Root ou troca de SO</th><th>O que oferece</th><th>Vários aparelhos</th><th>Painel web</th></tr></thead>
-                <tbody>
-                    <tr><td>Hyrax (2009)</td><td>Não</td><td>Tarefa MapReduce</td><td>Sim (Hadoop)</td><td class="nao">Não</td></tr>
-                    <tr><td>Computing While Charging (2012)</td><td>Não</td><td>Tarefa</td><td>Sim (escalonador)</td><td class="nao">Não</td></tr>
-                    <tr><td>DroidCluster (2012)</td><td class="nao">Sim (Debian no SD)</td><td>Processo MPI</td><td>Sim (MPI)</td><td class="nao">Não</td></tr>
-                    <tr><td>Junkyard Computing (2023)</td><td class="nao">Sim (Ubuntu Touch)</td><td>Microsserviço Docker</td><td>Sim (Swarm)</td><td class="nao">Não</td></tr>
-                    <tr><td>UserLAnd, Andronix, proot-distro</td><td>Não</td><td>Linux para um usuário</td><td class="nao">Não</td><td class="nao">Não</td></tr>
-                    <tr class="nosso"><td>DroidServer</td><td>Não</td><td>Ambiente Linux tipo VPS</td><td>Sim (Host–Node)</td><td>Sim, com terminal</td></tr>
-                </tbody>
-            </table>
-            <p style="margin-top:20px"><b class="destaque">Lacuna:</b> nenhum trabalho junta <b>firmware original sem root</b>, um <b>servidor Linux de uso geral</b> e um <b>painel com terminal remoto</b>.</p>
-        </section>
-
-        <!-- A8. A técnica -->
-        <section class="slide" data-apendice data-titulo="VM, Docker e PRoot">
-            <h2 class="titulo">A técnica: Linux em espaço de usuário</h2>
-            <div class="grade2 meio" style="grid-template-columns: 1fr 1.15fr; align-items:center">
-                <div>
-                    <p style="margin-bottom:20px">
-                        O <b>Termux</b> traz um terminal Linux ao Android. Sobre ele, o <b>PRoot</b> usa o <b>ptrace</b>
-                        para interceptar as chamadas de sistema e <b>reescrever caminhos de arquivo</b>: o ambiente
-                        "vê" uma raiz e um root próprios dentro de uma pasta comum.
-                    </p>
-                    <ul class="lista checks" style="gap:12px">
-                        <li><svg class="ico"><use href="#i-check"/></svg><span>Sem root e sem desbloqueio de bootloader.</span></li>
-                        <li><svg class="ico"><use href="#i-check"/></svg><span>Sem emulação: o código roda direto no processador ARM.</span></li>
-                        <li><svg class="ico" style="color:var(--warn)"><use href="#i-x"/></svg><span><b>Não é virtualização:</b> isola só os arquivos.</span></li>
-                    </ul>
-                </div>
-                <table class="compacta">
-                    <thead><tr><th></th><th>Máquina virtual</th><th>Docker</th><th>PRoot</th></tr></thead>
-                    <tbody>
-                        <tr><td>Exige privilégio</td><td>Sim</td><td>Sim</td><td class="sim">Não</td></tr>
-                        <tr><td>Kernel</td><td>Próprio</td><td>Compartilhado</td><td>Compartilhado</td></tr>
-                        <tr><td>Processos e rede</td><td>Isolados</td><td>namespaces</td><td class="nao">Compartilhados</td></tr>
-                        <tr><td>Limite de recursos</td><td>Sim</td><td>cgroups</td><td class="nao">Só ulimit</td></tr>
-                        <tr><td>Sobrecarga</td><td>Média a alta</td><td>Baixa</td><td class="nao">Alta com muitas chamadas</td></tr>
-                        <tr><td>Android sem root</td><td class="nao">Não</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- A9. Arquitetura -->
-        <section class="slide" data-apendice data-titulo="Arquitetura">
-            <h2 class="titulo">Arquitetura: Host, Nodes e Workers</h2>
-            <div class="meio">
-                <div class="fluxo">
-                    <div class="card">
-                        <svg class="ico"><use href="#i-globe"/></svg>
-                        <h3>Administrador</h3>
-                        <p>usa o painel no navegador</p>
-                    </div>
-                    <div class="seta"><svg class="ico"><use href="#i-arrow"/></svg></div>
-                    <div class="card">
-                        <svg class="ico"><use href="#i-monitor"/></svg>
-                        <h3>Host</h3>
-                        <p>Flask + Socket.IO: guarda o estado e enfileira as tarefas</p>
-                    </div>
-                    <div class="seta"><svg class="ico"><use href="#i-swap"/></svg></div>
-                    <div class="celulares">
-                        <div class="card celular">
-                            <h3><svg class="ico"><use href="#i-phone"/></svg>Node 1 <span class="badge">agente no Termux</span></h3>
-                            <div class="badges"><span class="badge">Worker Alpine: API</span><span class="badge">Worker Debian: site</span></div>
-                        </div>
-                        <div class="card celular">
-                            <h3><svg class="ico"><use href="#i-phone"/></svg>Node 2 <span class="badge">agente no Termux</span></h3>
-                            <div class="badges"><span class="badge">Worker Alpine: bot</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="glossario">
-                    <span><b class="destaque">A cada 10 s</b> o Node envia o estado e busca tarefas (polling, atravessa NAT)</span>
-                    <span><b class="destaque">WebSocket</b> só para o terminal e os comandos</span>
-                    <span><b class="destaque">Supervisor</b> reinicia o serviço que cair</span>
-                    <span><b class="destaque">Sem escalonador:</b> o administrador escolhe o Node</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- A10. Metodologia e etapas -->
-        <section class="slide" data-apendice data-titulo="Metodologia">
-            <h2 class="titulo">Metodologia e etapas</h2>
-            <p style="margin-bottom:26px">Pesquisa aplicada e quantitativa, pela <b>Design Science Research</b>: construir um artefato e avaliá-lo com rigor.</p>
-            <div class="meio">
-                <div class="etapas">
-                    <div class="card borda"><div class="pilula">1</div><h3>Base</h3><p>Termux e o setup.sh, que instala tudo e configura o Supervisor.</p></div>
-                    <div class="card borda"><div class="pilula">2</div><h3>Painel e agente</h3><p>Flask e o agente sincronizando estado e tarefas por polling.</p></div>
-                    <div class="card borda"><div class="pilula">3</div><h3>Supervisão</h3><p>Workers supervisionados e CPU e memória lidas do /proc.</p></div>
-                    <div class="card borda"><div class="pilula">4</div><h3>Terminal</h3><p>No navegador, por WebSocket, sem abrir portas no celular.</p></div>
-                    <div class="card borda"><div class="pilula">5</div><h3>Robustez</h3><p>Logs rotativos, reinício automático, início no boot e testes.</p></div>
-                </div>
-            </div>
-            <p class="pequeno" style="margin-top:18px">Desenvolvimento iterativo registrado no Git · versão avaliada com <b>233 testes automatizados</b> (pytest), só software livre.</p>
-        </section>
-
-        <!-- A11. Discussão -->
-        <section class="slide" data-apendice data-titulo="Discussão">
-            <h2 class="titulo">O que os resultados respondem</h2>
-            <div class="grade3 meio" style="align-items:stretch;align-content:center;grid-template-rows:auto">
-                <div class="card">
-                    <span class="pilula ok">QP1 · respondida</span>
-                    <h3>Isolamento</h3>
-                    <p>Linux completo sem root, a um custo que depende da carga. O isolamento é só de arquivos: separa ambientes de um mesmo dono, não terceiros.</p>
-                </div>
-                <div class="card">
-                    <span class="pilula alerta">QP2 · em parte</span>
-                    <h3>Gerenciamento e redes</h3>
-                    <p>Polling e WebSocket funcionaram e o token absorveu as trocas de IP. A tolerância ao Doze <b>não foi testada</b>: celulares na tomada.</p>
-                </div>
-                <div class="card">
-                    <span class="pilula alerta">QP3 · em parte</span>
-                    <h3>Recursos e estabilidade</h3>
-                    <p>Pouco consumo e 99,94% em 24 h. Energia e temperatura <b>não puderam ser medidas</b>: sem root, os sensores são negados.</p>
-                </div>
-            </div>
-            <div class="card borda" style="margin-top:22px;padding:16px 24px">
-                <p><b>H1 confirmada parcialmente:</b> a disponibilidade foi atingida, e a latência, só em 5 GHz. A condição (c) se mostrou suficiente, mas não se sabe se é necessária.</p>
-            </div>
-        </section>
-
-        <!-- A12. Limitações -->
-        <section class="slide" data-apendice data-titulo="Limitações">
-            <h2 class="titulo">Limitações</h2>
-            <div class="grade2 meio" style="align-items:center;gap:22px 40px">
-                <ul class="lista">
-                    <li><svg class="ico"><use href="#i-layers"/></svg><span><b>Isolamento fraco:</b> os Workers dividem rede, CPU e memória; sem cgroups, um Worker pode esgotar o aparelho. "VPS" vale como modelo de serviço.</span></li>
-                    <li><svg class="ico"><use href="#i-lock"/></svg><span><b>Segurança mínima:</b> senha opcional, sem TLS. Só para rede local confiável.</span></li>
-                </ul>
-                <ul class="lista">
-                    <li><svg class="ico"><use href="#i-battery"/></svg><span><b>Android sem root:</b> temperatura e bateria ilegíveis; Doze, lmkd e phantom process killer exigem configuração manual.</span></li>
-                    <li><svg class="ico"><use href="#i-monitor"/></svg><span><b>Gerência centralizada e manual:</b> sem o Host, os serviços seguem no ar, mas não se criam Workers.</span></li>
-                    <li><svg class="ico"><use href="#i-phone"/></svg><span><b>Dois aparelhos</b>, cada experimento em um deles.</span></li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- A13. Trabalhos futuros -->
-        <section class="slide" data-apendice data-titulo="Trabalhos futuros">
-            <h2 class="titulo">Trabalhos futuros</h2>
-            <div class="grade3 meio" style="align-items:stretch;align-content:center;gap:20px">
-                <div class="card"><svg class="ico"><use href="#i-battery"/></svg><h3>Android padrão</h3><p>Repetir as 24 h na bateria, sem as otimizações desligadas e com Android 12 ou superior.</p></div>
-                <div class="card"><svg class="ico"><use href="#i-wifi"/></svg><h3>Pela rede</h3><p>Medir a alcançabilidade do serviço pelo Wi-Fi e o tempo de detecção de falhas.</p></div>
-                <div class="card"><svg class="ico"><use href="#i-leaf"/></svg><h3>Energia e carbono</h3><p>Medidor USB externo e intensidade de carbono comparada a uma VPS.</p></div>
-                <div class="card"><svg class="ico"><use href="#i-lock"/></svg><h3>Segurança</h3><p>TLS, senha obrigatória e confirmação do pareamento no celular.</p></div>
-                <div class="card"><svg class="ico"><use href="#i-cpu"/></svg><h3>Escalonador</h3><p>Escolher o Node pela CPU, memória, temperatura e bateria.</p></div>
-                <div class="card"><svg class="ico"><use href="#i-server"/></svg><h3>Comparações</h3><p>Contêineres reais em aparelhos com root e clusters de Raspberry Pi.</p></div>
-            </div>
-        </section>
-
     </div>
 
     <div id="progresso"></div>
@@ -1055,6 +756,7 @@
         <button type="button" id="ant" aria-label="Slide anterior">←</button>
         <span id="contador">1 / 1</span>
         <button type="button" id="prox" aria-label="Próximo slide">→</button>
+        <button type="button" id="tema" aria-label="Trocar entre tema claro e escuro" title="Tema claro/escuro (T)">◐</button>
         <button type="button" id="tela" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
     </div>
 
@@ -1063,9 +765,6 @@
             const palco = document.getElementById('palco');
             const slides = Array.from(document.querySelectorAll('.slide'));
             const total = slides.length;
-            // Roteiro principal até "Perguntas"; depois vêm os slides de apêndice,
-            // que só são mostrados se a banca perguntar e não contam no total.
-            const principais = slides.filter(s => !s.hasAttribute('data-apendice')).length;
             let atual = 0;
 
             // Rodapé em todos os slides, menos a capa.
@@ -1074,8 +773,7 @@
                 const r = document.createElement('div');
                 r.className = 'rodape';
                 // o número do slide fica nos controles, no canto direito
-                r.innerHTML = '<span class="marca"><img src="{{ url_for('static', filename='img/droidserver-icone.svg') }}" alt="">DroidServer · TCC II'
-                    + (s.hasAttribute('data-apendice') ? ' · Apêndice' : '') + '</span>';
+                r.innerHTML = '<span class="marca"><img src="{{ url_for('static', filename='img/droidserver-icone.svg') }}" alt="">DroidServer · TCC II</span>';
                 s.appendChild(r);
             });
 
@@ -1095,16 +793,33 @@
                 atual = Math.max(0, Math.min(total - 1, n));
                 slides.forEach((s, i) => s.classList.toggle('ativo', i === atual));
                 slides[atual].scrollTop = 0;
-                document.getElementById('contador').textContent = atual < principais
-                    ? (atual + 1) + ' / ' + principais
-                    : 'Apêndice ' + (atual - principais + 1) + ' / ' + (total - principais);
-                document.getElementById('progresso').style.width = (Math.min(atual + 1, principais) / principais * 100) + '%';
+                document.getElementById('contador').textContent = (atual + 1) + ' / ' + total;
+                document.getElementById('progresso').style.width = ((atual + 1) / total * 100) + '%';
                 if (atualizarHash) history.replaceState(null, '', '#' + (atual + 1));
             }
 
             function deHash() {
                 const n = parseInt(location.hash.slice(1), 10);
                 return Number.isFinite(n) ? n - 1 : 0;
+            }
+
+            // Tema claro/escuro: lembrado neste navegador; ?tema=claro na URL também vale.
+            // As figuras com data-claro trocam para a versão de fundo branco.
+            function aplicarTema(tema) {
+                const claro = tema === 'claro';
+                if (claro) document.documentElement.dataset.tema = 'claro';
+                else delete document.documentElement.dataset.tema;
+                document.querySelectorAll('img[data-claro]').forEach((img) => {
+                    if (!img.dataset.escuro) img.dataset.escuro = img.getAttribute('src');
+                    img.src = claro ? img.dataset.claro : img.dataset.escuro;
+                });
+                document.getElementById('tema').textContent = claro ? '☾' : '☀';
+            }
+
+            function trocarTema() {
+                const tema = document.documentElement.dataset.tema === 'claro' ? 'escuro' : 'claro';
+                aplicarTema(tema);
+                try { localStorage.setItem('apresentacao-tema', tema); } catch (e) { /* modo privado */ }
             }
 
             function telaCheia() {
@@ -1122,11 +837,13 @@
                 else if (k === 'Home') ir(0);
                 else if (k === 'End') ir(total - 1);
                 else if (k === 'f' || k === 'F') telaCheia();
+                else if (k === 't' || k === 'T') trocarTema();
             });
 
             document.getElementById('ant').addEventListener('click', (e) => { e.stopPropagation(); ir(atual - 1); });
             document.getElementById('prox').addEventListener('click', (e) => { e.stopPropagation(); ir(atual + 1); });
             document.getElementById('tela').addEventListener('click', (e) => { e.stopPropagation(); telaCheia(); });
+            document.getElementById('tema').addEventListener('click', (e) => { e.stopPropagation(); trocarTema(); });
 
             // Clique: metade direita avança, metade esquerda volta (só no palco;
             // no modo fluido, navegue deslizando ou pelos botões).
@@ -1160,6 +877,7 @@
             window.addEventListener('resize', ajustar);
             window.addEventListener('hashchange', () => ir(deHash(), false));
             ajustar();
+            aplicarTema(document.documentElement.dataset.tema);
             ir(deHash(), false);
         })();
     </script>

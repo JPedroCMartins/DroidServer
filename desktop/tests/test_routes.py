@@ -946,16 +946,13 @@ def test_apresentacao_nao_tem_link_no_painel(client):
     assert "apresentar_tcc" not in client.get("/").get_data(as_text=True)
 
 
-def test_apresentacao_apendice_depois_das_perguntas(client):
-    """Roteiro principal curto (10 min) e o apêndice só depois de "Perguntas"."""
+def test_apresentacao_tem_13_slides_e_termina_nas_perguntas(client):
+    """Roteiro de 10 minutos: 13 slides, sem apêndice."""
     import re
     html = client.get("/apresentar_tcc").get_data(as_text=True)
     slides = re.findall(r'<section class="slide"([^>]*)>', html)
-    apendice = ['data-apendice' in s for s in slides]
-    principais = apendice.index(True)
-    assert 'data-titulo="Perguntas"' in slides[principais - 1]
-    assert all(apendice[principais:]), "slide principal depois do apêndice"
-    assert principais <= 14
+    assert len(slides) == 13
+    assert 'data-titulo="Perguntas"' in slides[-1]
 
 
 def test_apresentacao_imagens_existem(client):
