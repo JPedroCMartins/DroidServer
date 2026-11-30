@@ -283,6 +283,24 @@
         .etapas .card p { font-size: 16px; line-height: 1.45; }
         .etapas .pilula { padding: 3px 12px; }
 
+
+        /* ---------- Apêndice (slides depois de "Perguntas") ---------- */
+        .slide[data-apendice]::after {
+            content: 'Apêndice';
+            position: absolute;
+            top: 22px;
+            right: 80px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            border: 1px solid rgba(167, 169, 190, .3);
+            border-radius: 20px;
+            padding: 3px 12px;
+        }
+        body.fluido .slide[data-apendice]::after { top: 8px; right: 20px; }
+
         /* ---------- Encerramento ---------- */
         .contato { text-align: center; }
         .contato .grande { font-size: 92px; font-weight: 700; color: var(--highlight); line-height: 1.1; }
@@ -484,129 +502,87 @@
             </div>
         </section>
 
-        <!-- 2. O que é -->
-        <section class="slide" data-titulo="O que é">
-            <h2 class="titulo">O que é o DroidServer?</h2>
-            <div class="grade2 meio" style="grid-template-columns: 1.05fr 1fr; align-items:center">
-                <p style="font-size:26px;line-height:1.55">
-                    Um sistema que <b>gerencia uma pequena frota de celulares Android sem root</b> e oferece, em cada
-                    aparelho, <b>ambientes Linux no modelo de serviço de uma VPS</b>: um servidor próprio, acessível
-                    pela rede e controlado pelo navegador.
+        <!-- 2. Contexto e problema -->
+        <section class="slide" data-titulo="Contexto e problema">
+            <h2 class="titulo">Contexto e problema</h2>
+            <div class="grade3 compacto" style="gap:20px">
+                <div class="card">
+                    <div class="numero">62 Mt</div>
+                    <div class="legenda">de lixo eletrônico em 2022, 82% a mais que em 2010</div>
+                </div>
+                <div class="card">
+                    <div class="numero">22,3%</div>
+                    <div class="legenda">foi coletado e reciclado de forma adequada</div>
+                </div>
+                <div class="card">
+                    <div class="numero">1,5 bi</div>
+                    <div class="legenda">de smartphones vendidos por ano, a maioria descartada em menos de 2 anos</div>
+                </div>
+            </div>
+            <p style="margin-top:18px">Muitos saem de uso por <b>falhas periféricas</b> (tela, bateria, fim das atualizações), com processador e memória funcionando. E a maior parte da pegada de carbono está na <b>fabricação</b>.</p>
+            <div class="meio">
+                <p class="pergunta" style="font-size:28px">
+                    Como transformar celulares Android comuns, <span class="destaque">sem root</span>, em servidores Linux
+                    que <span class="destaque">continuem funcionando</span> e possam ser
+                    <span class="destaque">gerenciados à distância</span>?
                 </p>
-                <ul class="lista">
-                    <li><svg class="ico"><use href="#i-recycle"/></svg><span>Aparelho que viraria <b>lixo eletrônico</b> passa a ser infraestrutura útil.</span></li>
-                    <li><svg class="ico"><use href="#i-globe"/></svg><span>Tudo pelo <b>painel web</b>, inclusive o terminal.</span></li>
-                    <li><svg class="ico"><use href="#i-layers"/></svg><span>Um mesmo celular roda <b>vários ambientes</b> Alpine e Debian.</span></li>
-                    <li><svg class="ico"><use href="#i-lock"/></svg><span><b>Sem root</b> e sem trocar o sistema do aparelho.</span></li>
-                </ul>
             </div>
+            <p class="pequeno">Fontes: Baldé et al. (2024); Switzer et al. (2023); Belkhir e Elmeligi (2018).</p>
         </section>
 
-        <!-- 3. Contexto -->
-        <section class="slide" data-titulo="Contexto">
-            <h2 class="titulo">Contexto e sustentabilidade</h2>
-            <div class="grade2 meio" style="grid-template-columns: 1fr 1fr; align-items:center">
-                <ul class="lista">
-                    <li><svg class="ico"><use href="#i-phone"/></svg><span>Muitos celulares saem de uso por <b>falhas periféricas</b> (tela, bateria, fim das atualizações), com processador e memória funcionando.</span></li>
-                    <li><svg class="ico"><use href="#i-leaf"/></svg><span><b>TI Verde:</b> a maior parte da pegada de carbono de um smartphone está na <b>fabricação</b>; prolongar o uso é uma das formas mais efetivas de reduzir o impacto.</span></li>
-                    <li><svg class="ico"><use href="#i-cpu"/></svg><span>A <b>computação de borda</b> é um destino natural para esse recurso ocioso.</span></li>
-                </ul>
-                <div class="grade2 compacto" style="gap:18px">
-                    <div class="card">
-                        <div class="numero">62 Mt</div>
-                        <div class="legenda">de lixo eletrônico no mundo em 2022, 82% a mais que em 2010</div>
-                    </div>
-                    <div class="card">
-                        <div class="numero">22,3%</div>
-                        <div class="legenda">foi coletado e reciclado de forma adequada</div>
-                    </div>
-                    <div class="card" style="grid-column: 1 / -1">
-                        <div class="numero">1,5 bi</div>
-                        <div class="legenda">de smartphones vendidos por ano; a maioria é descartada em <b>menos de dois anos</b></div>
-                    </div>
-                    <p class="pequeno" style="grid-column: 1 / -1">Fontes: Baldé et al. (2024); Switzer et al. (2023); Belkhir e Elmeligi (2018).</p>
+        <!-- 3. Barreiras e a solução -->
+        <section class="slide" data-titulo="Barreiras e solução">
+            <h2 class="titulo">Por que não é simples, e a solução</h2>
+            <div class="grade3" style="gap:20px">
+                <div class="card" style="padding:20px 22px">
+                    <h3><svg class="ico" style="color:var(--highlight);vertical-align:-3px"><use href="#i-shield"/></svg> Apps isolados</h3>
+                    <p>Cada app roda numa sandbox com usuário próprio e SELinux.</p>
+                </div>
+                <div class="card" style="padding:20px 22px">
+                    <h3><svg class="ico" style="color:var(--highlight);vertical-align:-3px"><use href="#i-lock"/></svg> Sem root, sem Docker</h3>
+                    <p>O Docker precisa de namespaces e cgroups do kernel.</p>
+                </div>
+                <div class="card" style="padding:20px 22px">
+                    <h3><svg class="ico" style="color:var(--highlight);vertical-align:-3px"><use href="#i-battery"/></svg> Processos encerrados</h3>
+                    <p>Doze, lmkd e o phantom process killer derrubam serviços.</p>
                 </div>
             </div>
-        </section>
-
-        <!-- 4. Barreiras -->
-        <section class="slide" data-titulo="Barreiras">
-            <h2 class="titulo">Por que não é tão simples?</h2>
-            <p style="margin-bottom:30px">O Android foi feito para ser um celular, não um servidor. Três barreiras aparecem:</p>
-            <div class="grade3">
-                <div class="card">
-                    <svg class="ico"><use href="#i-shield"/></svg>
-                    <h3>Aplicativos isolados</h3>
-                    <p>Cada app roda numa <b>sandbox</b> com usuário próprio e políticas do <b>SELinux</b>.</p>
-                </div>
-                <div class="card">
-                    <svg class="ico"><use href="#i-lock"/></svg>
-                    <h3>Sem root, sem Docker</h3>
-                    <p>O Docker depende de <b>namespaces e cgroups</b> do kernel, que um app comum não pode criar.</p>
-                </div>
-                <div class="card">
-                    <svg class="ico"><use href="#i-battery"/></svg>
-                    <h3>Processos interrompidos</h3>
-                    <p><b>Doze</b> adia rede e CPU, o <b>lmkd</b> mata processos por memória e, desde o Android 12, o <b>phantom process killer</b> encerra processos-filho.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. Problema -->
-        <section class="slide" data-titulo="Problema" style="justify-content:center">
-            <div class="sobre" style="text-align:center;margin-bottom:34px">Problema central</div>
-            <p class="pergunta">
-                Como transformar celulares Android comuns, <span class="destaque">sem root</span>, em servidores Linux
-                que <span class="destaque">continuem funcionando</span> e possam ser
-                <span class="destaque">gerenciados à distância</span>?
-            </p>
-        </section>
-
-        <!-- 6. Questões de pesquisa e hipótese -->
-        <section class="slide" data-titulo="Questões e hipótese">
-            <h2 class="titulo">Questões de pesquisa e hipótese</h2>
-            <div class="grade2 meio" style="grid-template-columns: 1fr 1.05fr; align-items:center">
-                <ul class="lista">
-                    <li><span class="pilula" style="margin:0;flex-shrink:0">QP1</span><span><b>Isolamento:</b> como rodar Alpine e Debian sem root, e a que custo de desempenho?</span></li>
-                    <li><span class="pilula" style="margin:0;flex-shrink:0">QP2</span><span><b>Gerenciamento e redes:</b> polling HTTP e WebSocket mantêm Host e celulares conectados com latência aceitável?</span></li>
-                    <li><span class="pilula" style="margin:0;flex-shrink:0">QP3</span><span><b>Recursos e estabilidade:</b> como os aparelhos se comportam com cargas contínuas?</span></li>
-                </ul>
+            <div class="meio">
                 <div class="card borda">
-                    <div class="pilula"><svg class="ico"><use href="#i-target"/></svg>Hipótese H1</div>
-                    <p>É possível operar sem root uma frota que crie ambientes Linux sob demanda e os mantenha no ar, desde que:</p>
-                    <p style="margin-top:8px">(a) a comunicação parta do <b>celular</b> (modelo pull);<br>
-                       (b) os processos sejam <b>supervisionados</b>;<br>
-                       (c) a <b>otimização de bateria</b> esteja desativada para o Termux.</p>
-                    <p class="pequeno" style="margin-top:12px">Confirmada se: disponibilidade <b>≥ 99% em 24 h</b> e terminal com <b>p95 ≤ 200 ms</b> no Wi-Fi.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. Objetivos -->
-        <section class="slide" data-titulo="Objetivos">
-            <h2 class="titulo">Objetivos do trabalho</h2>
-            <div class="grade2 meio" style="grid-template-columns: 1fr 1.25fr; align-items:center">
-                <div class="card borda">
-                    <div class="pilula"><svg class="ico"><use href="#i-target"/></svg>Geral</div>
+                    <div class="pilula ok"><svg class="ico"><use href="#i-check"/></svg>Solução</div>
                     <p style="font-size:21px">
+                        <b>Termux + PRoot:</b> o PRoot usa o <b>ptrace</b> para interceptar as chamadas de sistema e
+                        reescrever caminhos de arquivo. Roda Alpine e Debian completos <b>sem root</b> e sem trocar o
+                        sistema, com o código direto no processador ARM.
+                    </p>
+                    <p style="margin-top:10px"><b class="destaque">Não é virtualização:</b> isola só os arquivos, sem limite de CPU e memória.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Objetivo e hipótese -->
+        <section class="slide" data-titulo="Objetivo e hipótese">
+            <h2 class="titulo">Objetivo e hipótese</h2>
+            <div class="grade2 meio" style="align-items:center">
+                <div class="card borda">
+                    <div class="pilula"><svg class="ico"><use href="#i-target"/></svg>Objetivo geral</div>
+                    <p style="font-size:22px">
                         Desenvolver e avaliar uma arquitetura que gerencie <b>ambientes Linux em smartphones Android
                         reaproveitados, sem root</b>, como infraestrutura de borda de baixo custo alinhada à TI Verde.
                     </p>
                 </div>
-                <div>
-                    <div class="pilula">Específicos</div>
-                    <ul class="lista checks" style="gap:12px">
-                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>OE1</b> · Preparar os celulares automaticamente com Termux e proot-distro.</span></li>
-                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>OE2</b> · Agente em Python: métricas, tarefas e sincronização com o Host.</span></li>
-                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>OE3</b> · Host em Flask com painel web para Nodes e Workers.</span></li>
-                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>OE4</b> · Terminal no navegador (WebSocket, PTY e xterm.js).</span></li>
-                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>OE5</b> · Avaliar provisionamento, terminal, sobrecarga e disponibilidade.</span></li>
-                    </ul>
+                <div class="card borda">
+                    <div class="pilula"><svg class="ico"><use href="#i-flask"/></svg>Hipótese H1</div>
+                    <p>Dá para operar a frota sem root e manter os serviços no ar, desde que:</p>
+                    <p style="margin-top:8px">(a) a comunicação parta do <b>celular</b>;<br>
+                       (b) os processos sejam <b>supervisionados</b>;<br>
+                       (c) a <b>otimização de bateria</b> esteja desativada.</p>
+                    <p class="pequeno" style="margin-top:12px">Confirmada se: <b>≥ 99% no ar em 24 h</b> e terminal com <b>p95 ≤ 200 ms</b>.</p>
                 </div>
             </div>
         </section>
 
-        <!-- 8. Trabalhos relacionados -->
+        <!-- 5. Trabalhos relacionados -->
         <section class="slide" data-titulo="Trabalhos relacionados">
             <h2 class="titulo">Trabalhos relacionados e lacuna</h2>
             <table class="compacta">
@@ -623,37 +599,7 @@
             <p style="margin-top:20px"><b class="destaque">Lacuna:</b> nenhum trabalho junta <b>firmware original sem root</b>, um <b>servidor Linux de uso geral</b> e um <b>painel com terminal remoto</b>.</p>
         </section>
 
-        <!-- 9. A técnica -->
-        <section class="slide" data-titulo="A técnica">
-            <h2 class="titulo">A técnica: Linux em espaço de usuário</h2>
-            <div class="grade2 meio" style="grid-template-columns: 1fr 1.15fr; align-items:center">
-                <div>
-                    <p style="margin-bottom:20px">
-                        O <b>Termux</b> traz um terminal Linux ao Android. Sobre ele, o <b>PRoot</b> usa o <b>ptrace</b>
-                        para interceptar as chamadas de sistema e <b>reescrever caminhos de arquivo</b>: o ambiente
-                        "vê" uma raiz e um root próprios dentro de uma pasta comum.
-                    </p>
-                    <ul class="lista checks" style="gap:12px">
-                        <li><svg class="ico"><use href="#i-check"/></svg><span>Sem root e sem desbloqueio de bootloader.</span></li>
-                        <li><svg class="ico"><use href="#i-check"/></svg><span>Sem emulação: o código roda direto no processador ARM.</span></li>
-                        <li><svg class="ico" style="color:var(--warn)"><use href="#i-x"/></svg><span><b>Não é virtualização:</b> isola só os arquivos.</span></li>
-                    </ul>
-                </div>
-                <table class="compacta">
-                    <thead><tr><th></th><th>Máquina virtual</th><th>Docker</th><th>PRoot</th></tr></thead>
-                    <tbody>
-                        <tr><td>Exige privilégio</td><td>Sim</td><td>Sim</td><td class="sim">Não</td></tr>
-                        <tr><td>Kernel</td><td>Próprio</td><td>Compartilhado</td><td>Compartilhado</td></tr>
-                        <tr><td>Processos e rede</td><td>Isolados</td><td>namespaces</td><td class="nao">Compartilhados</td></tr>
-                        <tr><td>Limite de recursos</td><td>Sim</td><td>cgroups</td><td class="nao">Só ulimit</td></tr>
-                        <tr><td>Sobrecarga</td><td>Média a alta</td><td>Baixa</td><td class="nao">Alta com muitas chamadas</td></tr>
-                        <tr><td>Android sem root</td><td class="nao">Não</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- 10. Arquitetura -->
+        <!-- 6. Arquitetura -->
         <section class="slide" data-titulo="Arquitetura">
             <h2 class="titulo">Arquitetura: Host, Nodes e Workers</h2>
             <div class="meio">
@@ -690,7 +636,7 @@
             </div>
         </section>
 
-        <!-- 11. Painel na prática -->
+        <!-- 7. Painel na prática -->
         <section class="slide" data-titulo="Painel">
             <h2 class="titulo">O painel na prática</h2>
             <div class="grade2 meio" style="align-items:center">
@@ -706,39 +652,7 @@
             <p class="pequeno" style="text-align:center;margin-top:14px">Imagens com dados de demonstração. Painel para rede local confiável: token por Node e senha opcional.</p>
         </section>
 
-        <!-- 12. Terminal no navegador -->
-        <section class="slide" data-titulo="Terminal">
-            <h2 class="titulo">Terminal do Worker no navegador</h2>
-            <div class="grade2 meio" style="grid-template-columns: 1fr 1.35fr; align-items:center">
-                <ul class="lista">
-                    <li><svg class="ico"><use href="#i-terminal"/></svg><span>Um <b>shell dentro do Worker</b>, como numa VPS acessada por SSH.</span></li>
-                    <li><svg class="ico"><use href="#i-swap"/></svg><span>Teclas vão do navegador ao Host e do Host ao Node por <b>WebSocket</b>; no celular, um <b>PTY</b> roda <b>proot-distro login</b>.</span></li>
-                    <li><svg class="ico"><use href="#i-wifi"/></svg><span>A conexão parte do celular: <b>nenhuma porta aberta</b> no aparelho para o terminal.</span></li>
-                </ul>
-                <div class="quadro">
-                    <div class="figura tela"><img src="{{ url_for('static', filename='apresentacao/painel_terminal.png') }}" alt="Terminal de um ambiente Alpine Linux aberto no navegador"></div>
-                    <p class="figcap">Terminal de um Worker Alpine (dados de demonstração)</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 13. Metodologia e etapas -->
-        <section class="slide" data-titulo="Metodologia">
-            <h2 class="titulo">Metodologia e etapas</h2>
-            <p style="margin-bottom:26px">Pesquisa aplicada e quantitativa, pela <b>Design Science Research</b>: construir um artefato e avaliá-lo com rigor.</p>
-            <div class="meio">
-                <div class="etapas">
-                    <div class="card borda"><div class="pilula">1</div><h3>Base</h3><p>Termux e o setup.sh, que instala tudo e configura o Supervisor.</p></div>
-                    <div class="card borda"><div class="pilula">2</div><h3>Painel e agente</h3><p>Flask e o agente sincronizando estado e tarefas por polling.</p></div>
-                    <div class="card borda"><div class="pilula">3</div><h3>Supervisão</h3><p>Workers supervisionados e CPU e memória lidas do /proc.</p></div>
-                    <div class="card borda"><div class="pilula">4</div><h3>Terminal</h3><p>No navegador, por WebSocket, sem abrir portas no celular.</p></div>
-                    <div class="card borda"><div class="pilula">5</div><h3>Robustez</h3><p>Logs rotativos, reinício automático, início no boot e testes.</p></div>
-                </div>
-            </div>
-            <p class="pequeno" style="margin-top:18px">Desenvolvimento iterativo registrado no Git · versão avaliada com <b>233 testes automatizados</b> (pytest), só software livre.</p>
-        </section>
-
-        <!-- 14. Como foi testado -->
+        <!-- 8. Como foi testado -->
         <section class="slide" data-titulo="Protocolo">
             <h2 class="titulo">Como foi testado</h2>
             <div class="grade2" style="gap:24px;margin-bottom:22px">
@@ -764,7 +678,7 @@
             <p class="pequeno" style="margin-top:12px">Wi-Fi doméstico de 2,4 GHz, celulares na tomada e otimização de bateria desativada · scripts e dados brutos no repositório (<b>bench/</b>)</p>
         </section>
 
-        <!-- 15. Critérios e resultados (Tabela 1) -->
+        <!-- 9. Critérios e resultados (Tabela 1) -->
         <section class="slide" data-titulo="Critérios">
             <div class="sobre">Visão geral</div>
             <h2 class="titulo">Critérios de aceitação e resultados</h2>
@@ -781,22 +695,7 @@
             </div>
         </section>
 
-        <!-- 16. Resultado: criar -->
-        <section class="slide" data-titulo="Criar">
-            <div class="sobre">Resultado 1 · provisionamento</div>
-            <h2 class="titulo">Criar um ambiente Linux leva segundos</h2>
-            <div class="grade2 meio" style="grid-template-columns: 340px 1fr; align-items:center">
-                <div style="display:grid;gap:16px" class="compacto">
-                    <div class="card"><div class="numero">1,9 s</div><div class="legenda">para instalar um Alpine (9 MB); Debian em 4,2 s (153 MB), com o pacote em cache</div></div>
-                    <div class="card"><div class="numero">16 s</div><div class="legenda">até aparecer no painel (mediana, de 12 a 19 s): dominado pelo ciclo de 10 s</div></div>
-                    <div><span class="pilula ok"><svg class="ico"><use href="#i-check"/></svg>20 de 20 criações · meta: até 2 min</span></div>
-                </div>
-                <div class="figura"><img src="{{ url_for('static', filename='apresentacao/e1_provisionamento.png') }}" alt="Gráfico do tempo para criar um ambiente Linux, por sistema"></div>
-            </div>
-            <p class="pequeno" style="margin-top:10px">A tarefa leva em média 4,5 s para chegar ao celular (IC 95%: 3,0 a 6,0 s). Pior caso, Debian sem cache: 39 s.</p>
-        </section>
-
-        <!-- 17. Resultado: custo do PRoot (E3 e E8) -->
+        <!-- 10. Resultado: custo do PRoot (E3 e E8) -->
         <section class="slide" data-titulo="Custo do PRoot">
             <div class="sobre">Resultado 2 · sobrecarga e vazão</div>
             <h2 class="titulo">O custo do PRoot depende da carga</h2>
@@ -813,29 +712,7 @@
             <p class="pequeno" style="margin-top:12px">Só as chamadas de sistema com caminhos de arquivo são traduzidas: serviços de rede e de CPU sofrem pouco; compilar e instalar pacotes, mais.</p>
         </section>
 
-        <!-- 18. Resultado: terminal -->
-        <section class="slide" data-titulo="Latência">
-            <div class="sobre">Resultado 3 · latência do terminal</div>
-            <h2 class="titulo">O terminal responde rápido, se o Wi-Fi ajudar</h2>
-            <div class="grade2 meio" style="grid-template-columns: 340px 1fr; align-items:center">
-                <div style="display:grid;gap:18px">
-                    <div class="card">
-                        <span class="pilula ok"><svg class="ico"><use href="#i-wifi"/></svg>Wi-Fi 5 GHz</span>
-                        <div class="numero ok">58 ms</div>
-                        <div class="legenda">p95 (mediana 17 ms). Meta: até 200 ms</div>
-                    </div>
-                    <div class="card">
-                        <span class="pilula alerta"><svg class="ico"><use href="#i-wifi"/></svg>Wi-Fi 2,4 GHz</span>
-                        <div class="numero alerta">360 ms</div>
-                        <div class="legenda">p95 (mediana 45 ms): o ping nessa rede já era de 43 ms, com pacotes duplicados</div>
-                    </div>
-                </div>
-                <div class="figura"><img src="{{ url_for('static', filename='apresentacao/e4_latencia_terminal_cdf.png') }}" alt="Gráfico do tempo de resposta do terminal em cada rede Wi-Fi"></div>
-            </div>
-            <p class="pequeno" style="margin-top:10px">A medição revelou um defeito (long-polling em vez de WebSocket, p95 de 321 ms), corrigido antes da rodada final.</p>
-        </section>
-
-        <!-- 19. Resultado: 24 h (E7, 16/11 23:21 → 17/11 23:21, moto e40) e consumo (E10) -->
+        <!-- 11. Resultado: 24 h (E7, 16/11 23:21 → 17/11 23:21, moto e40) e consumo (E10) -->
         <section class="slide" data-titulo="24 horas">
             <div class="sobre">Resultado 4 · disponibilidade e consumo</div>
             <h2 class="titulo">O serviço ficou 24 horas no ar sozinho</h2>
@@ -859,8 +736,211 @@
             <p class="pequeno" style="margin-top:10px">O próprio celular fez os testes: o PC ficou desligado por cerca de 5,3 h sem afetar nada. As 5 falhas são amostras ausentes no registro, contadas como fora do ar.</p>
         </section>
 
-        <!-- 20. Discussão -->
-        <section class="slide" data-titulo="Discussão">
+        <!-- 12. Conclusão -->
+        <section class="slide" data-titulo="Conclusão">
+            <h2 class="titulo">Conclusão</h2>
+            <p style="font-size:23px;line-height:1.5;margin-bottom:24px">
+                Celulares reaproveitados são uma <b>infraestrutura viável para serviços leves</b> em rede local confiável,
+                com custo de hardware quase nulo e <b>sem alterar o firmware</b>. A H1 foi <b>confirmada parcialmente</b>:
+                99,94% no ar, mas a latência só atendeu em 5 GHz.
+            </p>
+            <div class="grade3 meio" style="align-items:stretch;align-content:center;grid-template-rows:auto;gap:20px">
+                <div class="card">
+                    <span class="pilula ok">Contribuições</span>
+                    <p>Protótipo de <b>código aberto</b> com painel e terminal; <b>medições reprodutíveis</b>; problemas que só aparecem em aparelhos reais.</p>
+                </div>
+                <div class="card">
+                    <span class="pilula alerta">Limites</span>
+                    <p>Isolamento só de arquivos; sem TLS; o <b>Wi-Fi pesa</b> tanto quanto o sistema; energia não medida.</p>
+                </div>
+                <div class="card">
+                    <span class="pilula">Próximos passos</span>
+                    <p>Repetir as 24 h na bateria com Android padrão, medir energia e carbono, TLS e escalonador.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. Perguntas -->
+        <section class="slide" data-titulo="Perguntas" style="justify-content:center">
+            <div class="contato">
+                <svg class="logo-fim" viewBox="0 0 470 128" role="img" aria-label="DroidServer"><use href="#logo-droidserver"/></svg>
+                <div class="grande">Perguntas?</div>
+                <p style="margin-top:8px">Obrigado pela atenção!</p>
+                <div class="card">
+                    <p><b>João Pedro Correia Martins</b> · <span class="destaque">jpedro7682@gmail.com</span></p>
+                    <p>Orientador: Euler de Azevedo Costa</p>
+                    <p>Engenharia da Computação · UNINORTE</p>
+                    <p class="pequeno">github.com/JPedroCMartins/DroidServer</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Apêndice: só se a banca perguntar (depois de "Perguntas") ===== -->
+
+
+        <!-- A1. O que é -->
+        <section class="slide" data-apendice data-titulo="O que é">
+            <h2 class="titulo">O que é o DroidServer?</h2>
+            <div class="grade2 meio" style="grid-template-columns: 1.05fr 1fr; align-items:center">
+                <p style="font-size:26px;line-height:1.55">
+                    Um sistema que <b>gerencia uma pequena frota de celulares Android sem root</b> e oferece, em cada
+                    aparelho, <b>ambientes Linux no modelo de serviço de uma VPS</b>: um servidor próprio, acessível
+                    pela rede e controlado pelo navegador.
+                </p>
+                <ul class="lista">
+                    <li><svg class="ico"><use href="#i-recycle"/></svg><span>Aparelho que viraria <b>lixo eletrônico</b> passa a ser infraestrutura útil.</span></li>
+                    <li><svg class="ico"><use href="#i-globe"/></svg><span>Tudo pelo <b>painel web</b>, inclusive o terminal.</span></li>
+                    <li><svg class="ico"><use href="#i-layers"/></svg><span>Um mesmo celular roda <b>vários ambientes</b> Alpine e Debian.</span></li>
+                    <li><svg class="ico"><use href="#i-lock"/></svg><span><b>Sem root</b> e sem trocar o sistema do aparelho.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- A2. Questões de pesquisa e hipótese -->
+        <section class="slide" data-apendice data-titulo="Questões e hipótese">
+            <h2 class="titulo">Questões de pesquisa e hipótese</h2>
+            <div class="grade2 meio" style="grid-template-columns: 1fr 1.05fr; align-items:center">
+                <ul class="lista">
+                    <li><span class="pilula" style="margin:0;flex-shrink:0">QP1</span><span><b>Isolamento:</b> como rodar Alpine e Debian sem root, e a que custo de desempenho?</span></li>
+                    <li><span class="pilula" style="margin:0;flex-shrink:0">QP2</span><span><b>Gerenciamento e redes:</b> polling HTTP e WebSocket mantêm Host e celulares conectados com latência aceitável?</span></li>
+                    <li><span class="pilula" style="margin:0;flex-shrink:0">QP3</span><span><b>Recursos e estabilidade:</b> como os aparelhos se comportam com cargas contínuas?</span></li>
+                </ul>
+                <div class="card borda">
+                    <div class="pilula"><svg class="ico"><use href="#i-target"/></svg>Hipótese H1</div>
+                    <p>É possível operar sem root uma frota que crie ambientes Linux sob demanda e os mantenha no ar, desde que:</p>
+                    <p style="margin-top:8px">(a) a comunicação parta do <b>celular</b> (modelo pull);<br>
+                       (b) os processos sejam <b>supervisionados</b>;<br>
+                       (c) a <b>otimização de bateria</b> esteja desativada para o Termux.</p>
+                    <p class="pequeno" style="margin-top:12px">Confirmada se: disponibilidade <b>≥ 99% em 24 h</b> e terminal com <b>p95 ≤ 200 ms</b> no Wi-Fi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- A3. Objetivos -->
+        <section class="slide" data-apendice data-titulo="Objetivos">
+            <h2 class="titulo">Objetivos do trabalho</h2>
+            <div class="grade2 meio" style="grid-template-columns: 1fr 1.25fr; align-items:center">
+                <div class="card borda">
+                    <div class="pilula"><svg class="ico"><use href="#i-target"/></svg>Geral</div>
+                    <p style="font-size:21px">
+                        Desenvolver e avaliar uma arquitetura que gerencie <b>ambientes Linux em smartphones Android
+                        reaproveitados, sem root</b>, como infraestrutura de borda de baixo custo alinhada à TI Verde.
+                    </p>
+                </div>
+                <div>
+                    <div class="pilula">Específicos</div>
+                    <ul class="lista checks" style="gap:12px">
+                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>OE1</b> · Preparar os celulares automaticamente com Termux e proot-distro.</span></li>
+                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>OE2</b> · Agente em Python: métricas, tarefas e sincronização com o Host.</span></li>
+                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>OE3</b> · Host em Flask com painel web para Nodes e Workers.</span></li>
+                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>OE4</b> · Terminal no navegador (WebSocket, PTY e xterm.js).</span></li>
+                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>OE5</b> · Avaliar provisionamento, terminal, sobrecarga e disponibilidade.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- A4. A técnica -->
+        <section class="slide" data-apendice data-titulo="A técnica">
+            <h2 class="titulo">A técnica: Linux em espaço de usuário</h2>
+            <div class="grade2 meio" style="grid-template-columns: 1fr 1.15fr; align-items:center">
+                <div>
+                    <p style="margin-bottom:20px">
+                        O <b>Termux</b> traz um terminal Linux ao Android. Sobre ele, o <b>PRoot</b> usa o <b>ptrace</b>
+                        para interceptar as chamadas de sistema e <b>reescrever caminhos de arquivo</b>: o ambiente
+                        "vê" uma raiz e um root próprios dentro de uma pasta comum.
+                    </p>
+                    <ul class="lista checks" style="gap:12px">
+                        <li><svg class="ico"><use href="#i-check"/></svg><span>Sem root e sem desbloqueio de bootloader.</span></li>
+                        <li><svg class="ico"><use href="#i-check"/></svg><span>Sem emulação: o código roda direto no processador ARM.</span></li>
+                        <li><svg class="ico" style="color:var(--warn)"><use href="#i-x"/></svg><span><b>Não é virtualização:</b> isola só os arquivos.</span></li>
+                    </ul>
+                </div>
+                <table class="compacta">
+                    <thead><tr><th></th><th>Máquina virtual</th><th>Docker</th><th>PRoot</th></tr></thead>
+                    <tbody>
+                        <tr><td>Exige privilégio</td><td>Sim</td><td>Sim</td><td class="sim">Não</td></tr>
+                        <tr><td>Kernel</td><td>Próprio</td><td>Compartilhado</td><td>Compartilhado</td></tr>
+                        <tr><td>Processos e rede</td><td>Isolados</td><td>namespaces</td><td class="nao">Compartilhados</td></tr>
+                        <tr><td>Limite de recursos</td><td>Sim</td><td>cgroups</td><td class="nao">Só ulimit</td></tr>
+                        <tr><td>Sobrecarga</td><td>Média a alta</td><td>Baixa</td><td class="nao">Alta com muitas chamadas</td></tr>
+                        <tr><td>Android sem root</td><td class="nao">Não</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- A5. Terminal no navegador -->
+        <section class="slide" data-apendice data-titulo="Terminal">
+            <h2 class="titulo">Terminal do Worker no navegador</h2>
+            <div class="grade2 meio" style="grid-template-columns: 1fr 1.35fr; align-items:center">
+                <ul class="lista">
+                    <li><svg class="ico"><use href="#i-terminal"/></svg><span>Um <b>shell dentro do Worker</b>, como numa VPS acessada por SSH.</span></li>
+                    <li><svg class="ico"><use href="#i-swap"/></svg><span>Teclas vão do navegador ao Host e do Host ao Node por <b>WebSocket</b>; no celular, um <b>PTY</b> roda <b>proot-distro login</b>.</span></li>
+                    <li><svg class="ico"><use href="#i-wifi"/></svg><span>A conexão parte do celular: <b>nenhuma porta aberta</b> no aparelho para o terminal.</span></li>
+                </ul>
+                <div class="quadro">
+                    <div class="figura tela"><img src="{{ url_for('static', filename='apresentacao/painel_terminal.png') }}" alt="Terminal de um ambiente Alpine Linux aberto no navegador"></div>
+                    <p class="figcap">Terminal de um Worker Alpine (dados de demonstração)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- A6. Metodologia e etapas -->
+        <section class="slide" data-apendice data-titulo="Metodologia">
+            <h2 class="titulo">Metodologia e etapas</h2>
+            <p style="margin-bottom:26px">Pesquisa aplicada e quantitativa, pela <b>Design Science Research</b>: construir um artefato e avaliá-lo com rigor.</p>
+            <div class="meio">
+                <div class="etapas">
+                    <div class="card borda"><div class="pilula">1</div><h3>Base</h3><p>Termux e o setup.sh, que instala tudo e configura o Supervisor.</p></div>
+                    <div class="card borda"><div class="pilula">2</div><h3>Painel e agente</h3><p>Flask e o agente sincronizando estado e tarefas por polling.</p></div>
+                    <div class="card borda"><div class="pilula">3</div><h3>Supervisão</h3><p>Workers supervisionados e CPU e memória lidas do /proc.</p></div>
+                    <div class="card borda"><div class="pilula">4</div><h3>Terminal</h3><p>No navegador, por WebSocket, sem abrir portas no celular.</p></div>
+                    <div class="card borda"><div class="pilula">5</div><h3>Robustez</h3><p>Logs rotativos, reinício automático, início no boot e testes.</p></div>
+                </div>
+            </div>
+            <p class="pequeno" style="margin-top:18px">Desenvolvimento iterativo registrado no Git · versão avaliada com <b>233 testes automatizados</b> (pytest), só software livre.</p>
+        </section>
+
+        <!-- A7. Resultado: criar -->
+        <section class="slide" data-apendice data-titulo="Criar">
+            <div class="sobre">Resultado 1 · provisionamento</div>
+            <h2 class="titulo">Criar um ambiente Linux leva segundos</h2>
+            <div class="grade2 meio" style="grid-template-columns: 340px 1fr; align-items:center">
+                <div style="display:grid;gap:16px" class="compacto">
+                    <div class="card"><div class="numero">1,9 s</div><div class="legenda">para instalar um Alpine (9 MB); Debian em 4,2 s (153 MB), com o pacote em cache</div></div>
+                    <div class="card"><div class="numero">16 s</div><div class="legenda">até aparecer no painel (mediana, de 12 a 19 s): dominado pelo ciclo de 10 s</div></div>
+                    <div><span class="pilula ok"><svg class="ico"><use href="#i-check"/></svg>20 de 20 criações · meta: até 2 min</span></div>
+                </div>
+                <div class="figura"><img src="{{ url_for('static', filename='apresentacao/e1_provisionamento.png') }}" alt="Gráfico do tempo para criar um ambiente Linux, por sistema"></div>
+            </div>
+            <p class="pequeno" style="margin-top:10px">A tarefa leva em média 4,5 s para chegar ao celular (IC 95%: 3,0 a 6,0 s). Pior caso, Debian sem cache: 39 s.</p>
+        </section>
+
+        <!-- A8. Resultado: terminal -->
+        <section class="slide" data-apendice data-titulo="Latência">
+            <div class="sobre">Resultado 3 · latência do terminal</div>
+            <h2 class="titulo">O terminal responde rápido, se o Wi-Fi ajudar</h2>
+            <div class="grade2 meio" style="grid-template-columns: 340px 1fr; align-items:center">
+                <div style="display:grid;gap:18px">
+                    <div class="card">
+                        <span class="pilula ok"><svg class="ico"><use href="#i-wifi"/></svg>Wi-Fi 5 GHz</span>
+                        <div class="numero ok">58 ms</div>
+                        <div class="legenda">p95 (mediana 17 ms). Meta: até 200 ms</div>
+                    </div>
+                    <div class="card">
+                        <span class="pilula alerta"><svg class="ico"><use href="#i-wifi"/></svg>Wi-Fi 2,4 GHz</span>
+                        <div class="numero alerta">360 ms</div>
+                        <div class="legenda">p95 (mediana 45 ms): o ping nessa rede já era de 43 ms, com pacotes duplicados</div>
+                    </div>
+                </div>
+                <div class="figura"><img src="{{ url_for('static', filename='apresentacao/e4_latencia_terminal_cdf.png') }}" alt="Gráfico do tempo de resposta do terminal em cada rede Wi-Fi"></div>
+            </div>
+            <p class="pequeno" style="margin-top:10px">A medição revelou um defeito (long-polling em vez de WebSocket, p95 de 321 ms), corrigido antes da rodada final.</p>
+        </section>
+
+        <!-- A9. Discussão -->
+        <section class="slide" data-apendice data-titulo="Discussão">
             <h2 class="titulo">O que os resultados respondem</h2>
             <div class="grade3 meio" style="align-items:stretch;align-content:center;grid-template-rows:auto">
                 <div class="card">
@@ -884,8 +964,8 @@
             </div>
         </section>
 
-        <!-- 21. Limitações -->
-        <section class="slide" data-titulo="Limitações">
+        <!-- A10. Limitações -->
+        <section class="slide" data-apendice data-titulo="Limitações">
             <h2 class="titulo">Limitações</h2>
             <div class="grade2 meio" style="align-items:center;gap:22px 40px">
                 <ul class="lista">
@@ -900,31 +980,8 @@
             </div>
         </section>
 
-        <!-- 22. Conclusão -->
-        <section class="slide" data-titulo="Conclusão">
-            <h2 class="titulo">Conclusão</h2>
-            <div class="grade2 meio" style="grid-template-columns: 1.1fr 1fr; align-items:center">
-                <div>
-                    <p style="font-size:24px;line-height:1.5;margin-bottom:22px">
-                        Smartphones reaproveitados são uma <b>infraestrutura viável para serviços leves</b> em rede local
-                        confiável (APIs, bots, automações, ambientes de estudo), com custo de hardware quase nulo e
-                        <b>sem alterar o firmware</b>.
-                    </p>
-                    <p>Os limites estão medidos: o PRoot não é virtualização, operações de arquivo ficam uma ordem de grandeza mais lentas e a <b>qualidade do Wi-Fi pesa tanto quanto o próprio sistema</b>.</p>
-                </div>
-                <div>
-                    <div class="pilula">Contribuições</div>
-                    <ul class="lista checks" style="gap:14px">
-                        <li><svg class="ico"><use href="#i-check"/></svg><span>Protótipo de <b>código aberto</b> que gerencia celulares sem root, com painel e terminal.</span></li>
-                        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Medições reprodutíveis</b> do custo do PRoot, do terminal e do provisionamento.</span></li>
-                        <li><svg class="ico"><use href="#i-check"/></svg><span>Problemas que só aparecem em <b>aparelhos reais</b>: CPU sem root, ptrace e arquivos, long-polling.</span></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 23. Trabalhos futuros -->
-        <section class="slide" data-titulo="Trabalhos futuros">
+        <!-- A11. Trabalhos futuros -->
+        <section class="slide" data-apendice data-titulo="Trabalhos futuros">
             <h2 class="titulo">Trabalhos futuros</h2>
             <div class="grade3 meio" style="align-items:stretch;align-content:center;gap:20px">
                 <div class="card"><svg class="ico"><use href="#i-battery"/></svg><h3>Android padrão</h3><p>Repetir as 24 h na bateria, sem as otimizações desligadas e com Android 12 ou superior.</p></div>
@@ -933,21 +990,6 @@
                 <div class="card"><svg class="ico"><use href="#i-lock"/></svg><h3>Segurança</h3><p>TLS, senha obrigatória e confirmação do pareamento no celular.</p></div>
                 <div class="card"><svg class="ico"><use href="#i-cpu"/></svg><h3>Escalonador</h3><p>Escolher o Node pela CPU, memória, temperatura e bateria.</p></div>
                 <div class="card"><svg class="ico"><use href="#i-server"/></svg><h3>Comparações</h3><p>Contêineres reais em aparelhos com root e clusters de Raspberry Pi.</p></div>
-            </div>
-        </section>
-
-        <!-- 24. Perguntas -->
-        <section class="slide" data-titulo="Perguntas" style="justify-content:center">
-            <div class="contato">
-                <svg class="logo-fim" viewBox="0 0 470 128" role="img" aria-label="DroidServer"><use href="#logo-droidserver"/></svg>
-                <div class="grande">Perguntas?</div>
-                <p style="margin-top:8px">Obrigado pela atenção!</p>
-                <div class="card">
-                    <p><b>João Pedro Correia Martins</b> · <span class="destaque">jpedro7682@gmail.com</span></p>
-                    <p>Orientador: Euler de Azevedo Costa</p>
-                    <p>Engenharia da Computação · UNINORTE</p>
-                    <p class="pequeno">github.com/JPedroCMartins/DroidServer</p>
-                </div>
             </div>
         </section>
 
@@ -966,6 +1008,9 @@
             const palco = document.getElementById('palco');
             const slides = Array.from(document.querySelectorAll('.slide'));
             const total = slides.length;
+            // Roteiro principal até "Perguntas"; depois vêm os slides de apêndice,
+            // que só são mostrados se a banca perguntar e não contam no total.
+            const principais = slides.filter(s => !s.hasAttribute('data-apendice')).length;
             let atual = 0;
 
             // Rodapé em todos os slides, menos a capa.
@@ -974,7 +1019,8 @@
                 const r = document.createElement('div');
                 r.className = 'rodape';
                 // o número do slide fica nos controles, no canto direito
-                r.innerHTML = '<span class="marca"><img src="{{ url_for('static', filename='img/droidserver-icone.svg') }}" alt="">DroidServer · TCC II</span>';
+                r.innerHTML = '<span class="marca"><img src="{{ url_for('static', filename='img/droidserver-icone.svg') }}" alt="">DroidServer · TCC II'
+                    + (s.hasAttribute('data-apendice') ? ' · Apêndice' : '') + '</span>';
                 s.appendChild(r);
             });
 
@@ -994,8 +1040,10 @@
                 atual = Math.max(0, Math.min(total - 1, n));
                 slides.forEach((s, i) => s.classList.toggle('ativo', i === atual));
                 slides[atual].scrollTop = 0;
-                document.getElementById('contador').textContent = (atual + 1) + ' / ' + total;
-                document.getElementById('progresso').style.width = ((atual + 1) / total * 100) + '%';
+                document.getElementById('contador').textContent = atual < principais
+                    ? (atual + 1) + ' / ' + principais
+                    : 'Apêndice ' + (atual - principais + 1) + ' / ' + (total - principais);
+                document.getElementById('progresso').style.width = (Math.min(atual + 1, principais) / principais * 100) + '%';
                 if (atualizarHash) history.replaceState(null, '', '#' + (atual + 1));
             }
 
