@@ -11,7 +11,6 @@ papel "node"). O terminal responde a alguns comandos com saídas fixas.
 
 Salva em desktop/app/static/apresentacao/:
   painel_dashboard.png   Dashboard com o Node e o gráfico de CPU/RAM aberto
-  painel_node.png        Página do Node (criação de Worker e cartões)
   painel_terminal.png    Terminal de um Worker no navegador
   painel_servico.png     Aba Serviço de um Worker (endereço, run.sh e logs)
 
@@ -216,9 +215,6 @@ def capturar():
         pagina.locator(f'[data-grafico="{IP}"]').first.click()
         time.sleep(3)
         salvar(pagina, "painel_dashboard.png")
-
-        abrir(pagina, f"/node/{IP}", 3)
-        salvar(pagina, "painel_node.png")
 
         abrir(pagina, f"/node/{IP}/worker/demo_api", 3)
         salvar(pagina, "painel_servico.png")
