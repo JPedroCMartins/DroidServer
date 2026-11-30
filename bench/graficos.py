@@ -249,6 +249,6 @@ def fig_e7():
 
 if __name__ == "__main__":
     print(f"Figuras em {SAIDA}:")
-    figuras = (fig_e4, fig_e1, fig_e7) if APRESENTACAO else (fig_e4, fig_e1, fig_e3, fig_e8, fig_e7)
+    figuras = (fig_e4, fig_e1, fig_e3, fig_e8, fig_e7)
     for f in figuras:
         f()
