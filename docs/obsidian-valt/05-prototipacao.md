@@ -94,7 +94,7 @@ Na versão avaliada (*commit* `3cd3e58`), o projeto tinha 233 testes automatizad
 
 O painel é uma página única servida pelo Host, com três níveis: o *Dashboard* (todos os Nodes), a página de cada Node (seus Workers) e a página de cada Worker, com as abas **Serviço** e **Terminal**.
 
-![[figuras/painel_dashboard.png]]
+![[figuras/painel_dashboard_vertical.png]]
 
 *Figura 3 — Dashboard: Nodes com estado, CPU do DroidServer e RAM, e o gráfico de uso em tempo real aberto para o moto e40.*
 
